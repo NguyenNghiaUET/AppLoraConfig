@@ -1,0 +1,14 @@
+-rootPath
+D:/QT_Project/firstProject
+-cmake-output
+-output-file
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/.qt/qml_imports/appfirstProject_build.cmake
+-importPath
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/firstProject
+-importPath
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug
+-importPath
+D:/QT_App/6.9.1/mingw_64/qml
+-qrcFiles
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/.qt/rcc/qmake_firstProject.qrc
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/.qt/rcc/appfirstProject_raw_qml_0.qrc

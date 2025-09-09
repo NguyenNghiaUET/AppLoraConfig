@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="resources.qrc">D:/QT_Project/firstProject/resources.qrc</file>
+  </qresource>
+</RCC>
+

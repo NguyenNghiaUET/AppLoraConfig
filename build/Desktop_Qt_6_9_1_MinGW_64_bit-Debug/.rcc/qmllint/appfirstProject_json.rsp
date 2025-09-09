@@ -1,0 +1,12 @@
+--bare
+-I
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug
+-I
+D:/QT_App/6.9.1/mingw_64/qml
+--resource
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/.qt/rcc/qmake_firstProject.qrc
+--resource
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/.qt/rcc/appfirstProject_raw_qml_0.qrc
+D:/QT_Project/firstProject/Main.qml
+--json
+D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstProject_qmllint.json

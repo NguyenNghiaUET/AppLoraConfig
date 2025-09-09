@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/firstProject">
+    <file alias="qmldir">D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/firstProject/qmldir</file>
+  </qresource>
+</RCC>
+

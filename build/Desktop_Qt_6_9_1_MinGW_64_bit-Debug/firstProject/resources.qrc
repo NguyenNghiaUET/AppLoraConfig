@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/images/sti.png</file>
+    </qresource>
+</RCC>

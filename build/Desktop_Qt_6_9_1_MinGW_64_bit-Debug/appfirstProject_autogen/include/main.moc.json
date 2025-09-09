@@ -1,0 +1,193 @@
+{
+    "classes": [
+        {
+            "className": "DeviceManager",
+            "lineNumber": 15,
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "protocol",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 6,
+                    "name": "getAvailablePorts",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "protocol",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "port",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "baudRate",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 7,
+                    "name": "connectToDevice",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "protocol",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "port",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 8,
+                    "isCloned": true,
+                    "name": "connectToDevice",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 9,
+                    "name": "disconnectFromDevice",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "data",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 10,
+                    "name": "sendLine",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "deviceID",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "addh",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "addl",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "sped",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "chan",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "option",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "baud232",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "baud485",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "frame232",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "frame485",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 11,
+                    "name": "sendConfig",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "DeviceManager",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "data",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 0,
+                    "name": "dataReceived",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "connected",
+                            "type": "bool"
+                        }
+                    ],
+                    "index": 1,
+                    "name": "connectionStatusChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "success",
+                            "type": "bool"
+                        }
+                    ],
+                    "index": 2,
+                    "name": "statusReceived",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "index": 3,
+                    "name": "readSerialData",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "index": 4,
+                    "name": "readTcpData",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "index": 5,
+                    "name": "handleDisconnect",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "main.cpp",
+    "outputRevision": 69
+}

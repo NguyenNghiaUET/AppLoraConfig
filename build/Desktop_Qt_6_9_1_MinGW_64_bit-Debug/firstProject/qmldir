@@ -1,0 +1,5 @@
+module firstProject
+typeinfo appfirstProject.qmltypes
+prefer :/qt/qml/firstProject/
+Main 1.0 Main.qml
+

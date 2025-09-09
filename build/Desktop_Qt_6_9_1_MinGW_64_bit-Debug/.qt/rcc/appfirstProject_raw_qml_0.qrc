@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/qt/qml/firstProject/">
+    <file alias="Main.qml">D:/QT_Project/firstProject/Main.qml</file>
+    <file alias="app.rc">D:/QT_Project/firstProject/app.rc</file>
+  </qresource>
+</RCC>
+

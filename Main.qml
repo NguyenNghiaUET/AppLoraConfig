@@ -3,657 +3,1762 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
 ApplicationWindow {
-    Timer {
-        id: refreshTimer
-        interval: 2000
-        repeat: true
-
-        onTriggered: {
-            var ports = device.getAvailablePorts(selectedProtocol)
-
-            // lấy cổng hiện tại
-            var oldPort = portCombo.currentText
-
-            // so sánh model cũ và mới
-            var needUpdate = false
-            if (ports.length !== portCombo.model.length) {
-                needUpdate = true
-            } else {
-                for (var i = 0; i < ports.length; i++) {
-                    if (ports[i] !== portCombo.model[i]) {
-                        needUpdate = true
-                        break
-                    }
-                }
-            }
-
-            if (needUpdate) {
-                portCombo.model = ports
-
-                // ⭐ nếu đang kết nối thì giữ lại cổng cũ
-                if (isConnected) {
-                    var idx = ports.indexOf(oldPort)
-                    if (idx >= 0) {
-                        portCombo.currentIndex = idx   // vẫn giữ COM cũ
-                    }
-                }
-            }
-        }
-    }
-
-    id: root
     visible: true
-    width: 1100
-    height: 760
-    title: "LoRa Configuration Tool - Modern Interface"
+    width: 1000
+    height: 1000
+    title: "Device Configuration Manager"
+    property real scaleFactor: Math.min(width / 1000, height / 1000)
 
-    minimumWidth: 1100
-    maximumWidth: 1100
-    minimumHeight: 760
-    maximumHeight: 760
 
-    property bool isConnected: false
-    property string selectedProtocol: "Serial"
 
-    property var devID
-    property var addh
-    property var addl
-    property var sped
-    property var chan
-    property var option
-    property var baud232
-    property var baud485
-    property var frame232
-    property var frame485
-
-    // ===== Background =====
+    // Background with modern gradient
     Rectangle {
         anchors.fill: parent
-        color: "#E3F2FD"
+        gradient: Gradient {
+            GradientStop {
+                position: 0.0
+                color: "#e3f2fd"
+            } // Very light blue
+            GradientStop {
+                position: 0.5
+                color: "#bbdefb"
+            } // Soft blue
+            GradientStop {
+                position: 1.0
+                color: "#90caf9"
+            } // Light blue
+        }
     }
 
-    // ===== Header với Logo =====
+    // Main container with subtle shadow
     Rectangle {
-        id: headerBar
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: 80
-        color: "#1976D2"
-        radius: 0
+        anchors.fill: parent
+        anchors.margins: 30 * scaleFactor
+        radius: 28 * scaleFactor
+        color: "#ffffff"
 
-        // Gradient background cho header
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#1976D2" }
-            GradientStop { position: 1.0; color: "#1565C0" }
+        // Shadow effect
+        Rectangle {
+            anchors.fill: parent
+            anchors.topMargin: 6 * scaleFactor
+            anchors.leftMargin: 6 * scaleFactor
+            radius: 28 * scaleFactor
+            color: "#000000"
+            opacity: 0.06
+            z: -1
         }
 
-        RowLayout {
+        ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 15
-            spacing: 20
+            anchors.margins: 35 * scaleFactor
+            spacing: 25 * scaleFactor
 
-            // Logo
-            Image {
-                source: "qrc:/resources/images/sti.png"
-                Layout.preferredWidth: 60
-                Layout.preferredHeight: 60
-                fillMode: Image.PreserveAspectFit
-
-                // Hiệu ứng shadow cho logo
-                // Rectangle {
-                //     anchors.fill: parent
-                //     anchors.margins: -2
-                //     color: "transparent"
-                //     border.color: "white"
-                //     border.width: 1
-                //     radius: 8
-                //     opacity: 0.3
-                //     z: -1
-                // }
-            }
-
-            // Title và subtitle
-            ColumnLayout {
-                spacing: 2
-                Layout.fillWidth: true
-
-                Label {
-                    text: "LoRa Configuration Tool"
-                    font.bold: true
-                    font.pointSize: 18
-                    color: "white"
-                    Layout.fillWidth: true
-                }
-
-                // Label {
-                //     text: "STI"
-                //     font.pointSize: 12
-                //     color: "#E3F2FD"
-                //     opacity: 0.9
-                //     Layout.fillWidth: true
-                // }
-            }
-
-            // Status indicator trong header
+            // Header with logo on left and title centered
             Rectangle {
-                Layout.preferredWidth: 120
-                Layout.preferredHeight: 35
-                radius: 18
-                color: isConnected ? "#4CAF50" : "#F44336"
-
+                id: headerBar
+                Layout.fillWidth: true
+                Layout.preferredHeight: 90 * scaleFactor
+                radius: 20 * scaleFactor
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: "#1976d2"
+                    } // Vibrant blue
+                    GradientStop {
+                        position: 1.0
+                        color: "#1565c0"
+                    } // Deep blue
+                }
                 RowLayout {
-                    anchors.centerIn: parent
-                    spacing: 8
+                    anchors.fill: parent
+                    anchors.margins: 20 * scaleFactor
+                    spacing: 20 * scaleFactor
 
-                    Rectangle {
-                        width: 8
-                        height: 8
-                        radius: 4
-                        color: "white"
+                    // Logo trái
+                    Item {
+                        Layout.preferredWidth: 90 * scaleFactor
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
-                        SequentialAnimation on opacity {
-                            running: isConnected
-                            loops: Animation.Infinite
-                            NumberAnimation { to: 0.3; duration: 1000 }
-                            NumberAnimation { to: 1.0; duration: 1000 }
+                        Image {
+                            anchors.centerIn: parent
+                            source: "qrc:/resources/images/sti.png"
+                            width: parent.width
+                            height: parent.width
+                            fillMode: Image.PreserveAspectFit
                         }
                     }
 
-                    Label {
-                        text: isConnected ? "Connected" : "Disconnected"
-                        color: "white"
+                    // Text ở giữa
+                    Text {
+                        text: "⚙️ Device Configuration Manager"
+                        font.pixelSize: 28 * scaleFactor
                         font.bold: true
-                        font.pointSize: 9
+                        font.family: "Roboto"
+                        color: "#ffffff"
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+
+                    // Logo phải
+                    Item {
+                        Layout.preferredWidth: 160 * scaleFactor
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+
+                        Image {
+                            anchors.centerIn: parent
+                            source: "qrc:/resources/images/iot.png"
+                            width: parent.width
+                            height: parent.width * 2
+                            fillMode: Image.PreserveAspectFit
+                        }
+                    }
+                }
+
+            }
+
+            // Drive selection with smaller size
+            RowLayout {
+                spacing: 15 * scaleFactor
+                Layout.fillWidth: parent / 40
+
+                Text {
+                    text: "Chọn ổ đĩa:"
+                    font.pixelSize: 18 * scaleFactor
+                    font.family: "Roboto"
+                    color: "#263238"
+                    Layout.alignment: Qt.AlignVCenter
+                }
+
+                ComboBox {
+                    id: driveBox
+                    model: configManager.listDrives()
+                    Layout.fillWidth: parent.width
+                    Layout.preferredHeight: 45 * scaleFactor
+                    font.pixelSize: 18 * scaleFactor
+                    font.family: "Roboto"
+                    background: Rectangle {
+                        radius: 12 * scaleFactor
+                        color: "#ffffff"
+                        border.color: "#bbdefb"
+                        border.width: 1
+                    }
+                    onCurrentTextChanged: {
+                        console.log("Selected drive:", currentText)
+                    }
+                }
+            }
+
+            Timer {
+                id: refreshTimer
+                interval: 2000
+                repeat: true
+                running: true
+                onTriggered: {
+                    driveBox.model = configManager.listDrives()
+                }
+            }
+
+            // Custom Tab Bar
+            Column {
+                Layout.fillWidth: true
+                spacing: 10 * scaleFactor
+
+                // Row 1
+                Rectangle {
+                    width: parent.width
+                    height: 50 * scaleFactor
+                    radius: 12 * scaleFactor
+                    color: "#f5f6fa"
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 5 * scaleFactor
+                        spacing: 5 * scaleFactor
+                        Repeater {
+                            model: ["🛜 WiFi", "📡 MQTT", "🌐 Ethernet", "📟 RS485 Config", "🔢 RS485 Addr"]
+                            Rectangle {
+                                width: (parent.width - parent.spacing * 4) / 5
+                                height: parent.height
+                                radius: 10 * scaleFactor
+                                color: tabBar.currentIndex === index ? "#1976d2" : "transparent"
+                                border.color: tabBar.currentIndex === index ? "#0d47a1" : "#90a4ae"
+                                border.width: tabBar.currentIndex === index ? 2 : 1
+                                Behavior on color {
+                                    ColorAnimation {
+                                        duration: 200
+                                    }
+                                }
+                                Behavior on border.color {
+                                    ColorAnimation {
+                                        duration: 200
+                                    }
+                                }
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    onClicked: tabBar.currentIndex = index
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: modelData
+                                    color: tabBar.currentIndex === index ? "#ffffff" : "#37474f"
+                                    font.pixelSize: 18 * scaleFactor
+                                    font.bold: tabBar.currentIndex === index
+                                    font.family: "Roboto"
+                                    wrapMode: Text.WordWrap
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                    width: parent.width - 12 * scaleFactor
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Row 2
+                Rectangle {
+                    width: parent.width
+                    height: 50 * scaleFactor
+                    radius: 12 * scaleFactor
+                    color: "#f5f6fa"
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 5 * scaleFactor
+                        spacing: 5 * scaleFactor
+                        Repeater {
+                            model: ["📟 RS232 Config", "🔢 RS232 Addr", "🌍 TCP Addr", "🟢 Digital Input", "⚙️🖧 CAN"]
+                            Rectangle {
+                                width: (parent.width - parent.spacing * 4) / 5
+                                height: parent.height
+                                radius: 10 * scaleFactor
+                                color: tabBar.currentIndex
+                                       === (index + 5) ? "#1976d2" : "transparent"
+                                border.color: tabBar.currentIndex
+                                              === (index + 5) ? "#0d47a1" : "#90a4ae"
+                                border.width: tabBar.currentIndex === (index + 5) ? 2 : 1
+                                Behavior on color {
+                                    ColorAnimation {
+                                        duration: 200
+                                    }
+                                }
+                                Behavior on border.color {
+                                    ColorAnimation {
+                                        duration: 200
+                                    }
+                                }
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    onClicked: tabBar.currentIndex = index + 5
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: modelData
+                                    color: tabBar.currentIndex
+                                           === (index + 5) ? "#ffffff" : "#37474f"
+                                    font.pixelSize: 18 * scaleFactor
+                                    font.bold: tabBar.currentIndex === (index + 5)
+                                    font.family: "Roboto"
+                                    wrapMode: Text.WordWrap
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                    width: parent.width - 12 * scaleFactor
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Hidden TabBar for logic
+                TabBar {
+                    id: tabBar
+                    visible: false
+                    Repeater {
+                        model: 10
+                        TabButton {}
+                    }
+                }
+            }
+
+            // Content Area
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                radius: 16 * scaleFactor
+                color: "#ffffff"
+                border.color: "#e0e7ff"
+                border.width: 1
+
+                StackLayout {
+                    anchors.fill: parent
+                    anchors.margins: 30 * scaleFactor
+                    currentIndex: tabBar.currentIndex
+
+                    // WiFi Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+
+                            Text {
+                                text: "🛜 WiFi Configuration"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+
+                                Text {
+                                    text: "SSID:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: wifiSSID
+                                    placeholderText: "Enter WiFi SSID"
+                                }
+
+                                Text {
+                                    text: "Password:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: wifiPW
+                                    placeholderText: "Enter WiFi Password"
+                                    echoMode: TextInput.Normal
+                                }
+
+                                Text {
+                                    text: "IP Address:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: wifiIP
+                                    placeholderText: "192.168.1.100"
+                                }
+
+                                Text {
+                                    text: "Gateway:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: wifiGateway
+                                    placeholderText: "192.168.1.1"
+                                }
+
+                                Text {
+                                    text: "Subnet:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: wifiSubnet
+                                    placeholderText: "255.255.255.0"
+                                }
+
+                                Text {
+                                    text: "DNS:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: wifiDNS
+                                    placeholderText: "8.8.8.8"
+                                }
+                            }
+
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadWifiConfig()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveWifiConfig()
+                                }
+                            }
+                        }
+                    }
+
+                    // MQTT Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+
+                            Text {
+                                text: "📡 MQTT Configuration"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+
+                                Text {
+                                    text: "Server:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttServer
+                                    placeholderText: "MQTT Server Address"
+                                }
+
+                                Text {
+                                    text: "Port:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttPort
+                                    placeholderText: "1883"
+                                }
+
+                                Text {
+                                    text: "Username:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttUser
+                                    placeholderText: "MQTT Username"
+                                }
+
+                                Text {
+                                    text: "Password:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttPW
+                                    placeholderText: "MQTT Password"
+                                    echoMode: TextInput.Normal
+                                }
+
+                                Text {
+                                    text: "Sub Topic:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttSubTopic
+                                    placeholderText: "Subscribe Topic"
+                                }
+
+                                Text {
+                                    text: "Pub Topic:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttPubTopic
+                                    placeholderText: "Publish Topic"
+                                }
+
+                                Text {
+                                    text: "QoS:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttQoS
+                                    placeholderText: "0"
+                                }
+
+                                Text {
+                                    text: "Keep Alive:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: mqttKeepAlive
+                                    placeholderText: "60"
+                                }
+                            }
+
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadMqttConfig()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveMqttConfig()
+                                }
+                            }
+                        }
+                    }
+
+                    // Ethernet Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+
+                            Text {
+                                text: "🌐 Ethernet Configuration"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+
+                                Text {
+                                    text: "MAC Address:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: ethMAC
+                                    placeholderText: "AA:BB:CC:DD:EE:FF"
+                                }
+
+                                Text {
+                                    text: "IP Address:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: ethIP
+                                    placeholderText: "192.168.1.100"
+                                }
+
+                                Text {
+                                    text: "Gateway:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: ethGateway
+                                    placeholderText: "192.168.1.100"
+                                }
+
+                                Text {
+                                    text: "Subnet:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: ethSubnet
+                                    placeholderText: "255.255.255.0"
+                                }
+
+                                Text {
+                                    text: "DNS:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: ethDNS
+                                    placeholderText: "8.8.8.8"
+                                }
+                            }
+
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadEthernetConfig()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveEthernetConfig()
+                                }
+                            }
+                        }
+                    }
+
+                    // RS485 Config Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "💻⇄📟 RS485 Configuration"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "Baudrate:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+
+                                CustomComboBox {
+                                    id: rs485Baudrate
+                                    model: ["600", "1200", "2400", "4800", "9600", "14400", "19200", "57600", "115200"]
+                                    currentIndex: 8
+
+                                    validator: IntValidator {
+                                        bottom: 300
+                                        top: 1000000
+                                    }
+                                }
+                                Text {
+                                    text: "Data size: "
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomComboBox {
+                                    id: rs485DataBits
+                                    model: ["4", "5", "6", "7", "8"]
+                                    currentIndex: 4
+                                }
+                                Text {
+                                    text: "Parity: "
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomComboBox {
+                                    id: rs485Parity
+                                    model: ["N", "E", "O"]
+                                    currentIndex: 0
+                                    editable: true
+                                }
+                                Text {
+                                    text: "Stop Bits: "
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomComboBox {
+                                    id: rs485StopBits
+                                    model: ["1", "2"]
+                                    currentIndex: 0
+                                    editable: true
+                                }
+
+                                ////
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadRS485Config()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveRS485Config()
+                                }
+                            }
+                        }
+                    }
+
+                    // RS485 Addr Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "🖧🔢 RS485 Address"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "Device ID:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: rs485ID
+                                    placeholderText: "1"
+                                }
+
+                                Text {
+                                    text: "Address:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: rs485Address
+                                    placeholderText: "40001"
+                                }
+
+                                Text {
+                                    text: "Quantity:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: rs485Quantity
+                                    placeholderText: "2"
+                                }
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadRS485Addr()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveRS485Addr()
+                                }
+                            }
+                        }
+                    }
+
+                    // RS232 Config Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "💻⇄📟 RS232 Configuration"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "Baudrate:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomComboBox {
+                                    id: rs232Baudrate
+                                    model: ["600", "1200", "2400", "4800", "9600", "14400", "19200", "57600", "115200"]
+                                    currentIndex: 8
+
+                                    validator: IntValidator {
+                                        bottom: 300
+                                        top: 1000000
+                                    }
+                                }
+                                Text {
+                                    text: "Data size: "
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomComboBox {
+                                    id: rs232DataBits
+                                    model: ["4", "5", "6", "7", "8"]
+                                    currentIndex: 4
+                                }
+                                Text {
+                                    text: "Parity: "
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+
+                                CustomComboBox {
+                                    id: rs232Parity
+                                    model: ["N", "E", "O"]
+                                    currentIndex: 0
+                                    editable: true
+                                }
+                                Text {
+                                    text: "Stop Bits: "
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomComboBox {
+                                    id: rs232StopBits
+                                    model: ["1", "2"]
+                                    currentIndex: 0
+                                    editable: true
+                                }
+                                ////end rs232 config
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadRS232Config()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveRS232Config()
+                                }
+                            }
+                        }
+                    }
+
+                    // RS232 Addr Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "🖧🔢 RS232 Address"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "Device ID:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: rs232ID
+                                    placeholderText: "1"
+                                }
+
+                                Text {
+                                    text: "Address List:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: rs232Address
+                                    placeholderText: "40001,40002"
+                                }
+
+                                Text {
+                                    text: "Quantity List:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: rs232Quantity
+                                    placeholderText: "2,1"
+                                }
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadRS232Addr()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveRS232Addr()
+                                }
+                            }
+                        }
+                    }
+
+                    // TCP Addr Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "🌍 TCP Address"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "IP Address:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: tcpIP
+                                    placeholderText: "192.168.1.150"
+                                }
+
+                                Text {
+                                    text: "Port:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: tcpPort
+                                    placeholderText: "8000"
+                                }
+
+                                Text {
+                                    text: "Address List:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: tcpAddress
+                                    placeholderText: "40001,40002,40003"
+                                }
+
+                                Text {
+                                    text: "Quantity List:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: tcpQuantity
+                                    placeholderText: "1,1,5"
+                                }
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadTcpAddrConfig()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveTcpAddrConfig()
+                                }
+                            }
+                        }
+                    }
+
+                    // Digital Input Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "🟢 Digital Input Config"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "Mode Digital Input:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: digitalMode
+                                    placeholderText: "1"
+                                }
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadDigitalInputConfig()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveDigitalInputConfig()
+                                }
+                            }
+                        }
+                    }
+
+                    // CAN Tab
+                    ScrollView {
+                        Column {
+                            width: parent.width
+                            spacing: 20 * scaleFactor
+                            Text {
+                                text: "⚙️🖧 CAN Configuration"
+                                font.pixelSize: 22 * scaleFactor
+                                font.bold: true
+                                font.family: "Roboto"
+                                color: "#263238"
+                            }
+                            GridLayout {
+                                columns: 2
+                                columnSpacing: 20 * scaleFactor
+                                rowSpacing: 15 * scaleFactor
+                                width: parent.width
+                                Text {
+                                    text: "Baudrate:"
+                                    color: "#546e7a"
+                                    font.bold: true
+                                    font.family: "Roboto"
+                                    font.pixelSize: 18 * scaleFactor
+                                }
+                                CustomTextField {
+                                    id: canBaud
+                                    placeholderText: "500"
+                                }
+                            }
+                            Row {
+                                spacing: 20 * scaleFactor
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                CustomButton {
+                                    text: "📥 Load"
+                                    onClicked: loadCanConfig()
+                                }
+                                CustomButton {
+                                    text: "💾 Save"
+                                    onClicked: saveCanConfig()
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
-    }
+        Rectangle {
+            id: alertBox
+            width: Math.min(parent.width * 0.4, 200 * scaleFactor)
+            height: width  // Tạo hình vuông hoàn hảo
+            anchors.centerIn: parent
+            color: bgColor
+            radius: 8 * scaleFactor
+            visible: false
+            opacity: 0
 
-    // ===== Main Content Area =====
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.topMargin: headerBar.height + 20
-        anchors.leftMargin: 20
-        anchors.rightMargin: 20
-        anchors.bottomMargin: 20
-        spacing: 20
+            property string message: ""
+            property color bgColor: "#4CAF50"
+            property string iconText: "✓"
 
-        // ===== Connection Settings =====
-        GroupBox {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 130
-            background: Rectangle {
-                radius: 12
-                color: "#FFFFFF"
-                border.color: "#1976D2"
+            // Shadow effect
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: -3
+                color: "transparent"
+                radius: parent.radius + 3
+                border.color: "#40000000"
                 border.width: 2
+                z: -1
+            }
 
-                // Shadow effect
+            // Outer glow effect
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: -6
+                color: "transparent"
+                radius: parent.radius + 6
+                border.color: "#30000000"
+                border.width: 1
+                z: -2
+            }
+
+            // Gradient background
+            Rectangle {
+                anchors.fill: parent
+                radius: parent.radius
+                color: "transparent"
+
                 Rectangle {
                     anchors.fill: parent
-                    anchors.topMargin: 4
-                    anchors.leftMargin: 4
-                    radius: 12
-                    color: "#000000"
+                    radius: parent.radius
+                    color: alertBox.bgColor
+                    opacity: 0.9
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: "white"
                     opacity: 0.1
-                    z: -1
                 }
             }
 
-            ColumnLayout {
+            // Icon
+            Text {
+                id: iconText
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.topMargin: parent.height * 0.2
+                text: alertBox.iconText
+                color: "white"
+                font.pixelSize: parent.width * 0.25
+                font.bold: true
+                horizontalAlignment: Text.AlignHCenter
+            }
+
+            // Message text
+            Text {
+                id: messageText
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: parent.height * 0.15
+                text: alertBox.message
+                color: "white"
+                font.pixelSize: 12 * scaleFactor
+                font.bold: true
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                width: parent.width - 10 * scaleFactor
+                maximumLineCount: 3
+                elide: Text.ElideRight
+            }
+
+            // Show animation
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 300
+                    easing.type: Easing.OutQuad
+                }
+            }
+
+            // Scale animation when showing
+            property real scaleValue: visible ? 1.0 : 0.8
+            transform: Scale {
+                origin.x: alertBox.width / 2
+                origin.y: alertBox.height / 2
+                xScale: alertBox.scaleValue
+                yScale: alertBox.scaleValue
+            }
+
+            Behavior on scaleValue {
+                NumberAnimation { duration: 300; easing.type: Easing.OutBack }
+            }
+
+            // Functions to show/hide alert
+            function showAlert(msg, color, icon) {
+                message = msg || "Alert!"
+                bgColor = color || "#4CAF50"
+
+                // Set icon based on type or auto-detect
+                if (icon) {
+                    alertBox.iconText = icon
+                } else {
+                    if (color === "#4CAF50" || !color) alertBox.iconText = "✓"  // Success - green
+                    else if (color === "#F44336") alertBox.iconText = "✕"       // Error - red
+                    else if (color === "#FF9800") alertBox.iconText = "⚠"       // Warning - orange
+                    else if (color === "#2196F3") alertBox.iconText = "i"       // Info - blue
+                    else alertBox.iconText = "●"                                // Default
+                }
+
+                visible = true
+                opacity = 1.0
+                hideTimer.restart()
+            }
+
+            function hideAlert() {
+                opacity = 0
+                hideTimer.stop()
+                // Delay setting visible to false for smooth animation
+                hideDelayTimer.start()
+            }
+
+            // Auto hide timer
+            Timer {
+                id: hideTimer
+                interval: 1000
+                onTriggered: alertBox.hideAlert()
+            }
+
+            // Hide delay timer for smooth animation
+            Timer {
+                id: hideDelayTimer
+                interval: 300
+                onTriggered: alertBox.visible = false
+            }
+
+            // Click to dismiss
+            MouseArea {
                 anchors.fill: parent
-                anchors.margins: 16
-                spacing: 15
-
-                // Tiêu đề
-                Label {
-                    text: "🔌 Connection Settings"
-                    font.bold: true
-                    font.pointSize: 14
-                    color: "#1976D2"
-                }
-
-                // Controls trong một row
-                RowLayout {
-                    spacing: 20
-                    Layout.fillWidth: true
-
-                    // Protocol
-                    ColumnLayout {
-                        spacing: 4
-                        Label {
-                            text: "Protocol"
-                            font.pointSize: 9
-                            color: "#666"
-                            font.bold: true
-                        }
-                        ComboBox {
-                            id: protocolCombo
-                            Layout.preferredWidth: 110
-                            Layout.preferredHeight: 32
-                            model: ["Serial", "TCP/IP", "HTTP"]
-                            onCurrentTextChanged: {
-                                selectedProtocol = currentText
-                                portCombo.model = device.getAvailablePorts(selectedProtocol)
-                            }
-                        }
-                    }
-
-                    // Port
-                    ColumnLayout {
-                        spacing: 4
-                        Label {
-                            text: "Port"
-                            font.pointSize: 9
-                            color: "#666"
-                            font.bold: true
-                        }
-                        ComboBox {
-                            id: portCombo
-                            Layout.preferredWidth: 110
-                            Layout.preferredHeight: 32
-                            model: device.getAvailablePorts(selectedProtocol)
-                        }
-                    }
-
-                    // Baud Rate
-                    ColumnLayout {
-                        spacing: 4
-                        Label {
-                            text: "Baud Rate"
-                            font.pointSize: 9
-                            color: "#666"
-                            font.bold: true
-                            visible: selectedProtocol === "Serial"
-                        }
-                        ComboBox {
-                            id: baudCombo
-                            Layout.preferredWidth: 110
-                            Layout.preferredHeight: 32
-                            visible: selectedProtocol === "Serial"
-                            model: ["1200","2400","4800","9600","19200","38400","57600","115200"]
-                            currentIndex: 3
-                        }
-                    }
-
-                    // Spacer
-                    Item { Layout.fillWidth: true }
-
-                    // Buttons
-                    RowLayout {
-                        spacing: 12
-
-                        Button {
-                            id: connectBtn
-                            text: isConnected ? "🔓 Disconnect" : "🔌 Connect"
-                            Layout.preferredWidth: 120
-                            Layout.preferredHeight: 36
-                            background: Rectangle {
-                                radius: 8
-                                color: isConnected ? "#2196F3" : "#5b9eba"
-                                border.color: isConnected ? "#1565C0" : "#42A5F5"
-                                border.width: 1
-                            }
-                            contentItem: Label {
-                                text: connectBtn.text
-                                anchors.centerIn: parent
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                                color: "white"
-                                font.bold: true
-                                font.pointSize: 9
-                            }
-                            onClicked: {
-                                if (isConnected) {
-                                    device.disconnectFromDevice()
-                                } else {
-                                    var baud = selectedProtocol === "Serial" ? parseInt(baudCombo.currentText) : 0
-                                    device.connectToDevice(selectedProtocol, portCombo.currentText, baud)
-                                }
-                            }
-                        }
-
-                        Button {
-                            id: refreshBtn
-                            text: "🔄 Refresh"
-                            Layout.preferredWidth: 100
-                            Layout.preferredHeight: 36
-                            background: Rectangle {
-                                radius: 8
-                                color: "#4CAF50"
-                                border.color: "#388E3C"
-                                border.width: 1
-                            }
-                            contentItem: Label {
-                                text: refreshBtn.text
-                                anchors.centerIn: parent
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                                color: "white"
-                                font.bold: true
-                                font.pointSize: 9
-                            }
-                            onClicked: portCombo.model = device.getAvailablePorts(selectedProtocol)
-                        }
-                    }
-                }
-            }
-        }
-
-        // ===== Row chứa Data Communication và LoRa Config =====
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            spacing: 20
-
-            // ===== Data Communication =====
-            GroupBox {
-                Layout.preferredWidth: 450
-                Layout.fillHeight: true
-                background: Rectangle {
-                    radius: 12
-                    color: "#FFFFFF"
-                    border.color: "#388E3C"
-                    border.width: 2
-
-                    // Shadow effect
-                    Rectangle {
-                        anchors.fill: parent
-                        anchors.topMargin: 4
-                        anchors.leftMargin: 4
-                        radius: 12
-                        color: "#000000"
-                        opacity: 0.1
-                        z: -1
-                    }
-                }
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 14
-                    spacing: 12
-
-                    Label {
-                        text: "📡 Data Communication"
-                        font.bold: true
-                        font.pointSize: 14
-                        color: "#388E3C"
-                    }
-
-                    ScrollView {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        ScrollBar.horizontal.policy: ScrollBar.AsNeeded
-                        ScrollBar.vertical.policy: ScrollBar.AsNeeded
-
-                        TextArea {
-                            id: logArea
-                            wrapMode: TextArea.Wrap
-                            textFormat: TextEdit.PlainText
-                            readOnly: true
-                            selectByMouse: true
-                            font.family: "Consolas, Monaco, 'Courier New', monospace"
-                            font.pointSize: 10
-                            color: "#1B5E20"
-                            background: Rectangle {
-                                color: "#F8F8F8"
-                                border.color: "#E0E0E0"
-                                border.width: 1
-                                radius: 6
-                            }
-                            leftPadding: 10
-                            rightPadding: 10
-                            topPadding: 10
-                            bottomPadding: 10
-                            text: "=== LoRa Configuration Tool Started ===\n"
-                            onTextChanged: cursorPosition = length
-                        }
-                    }
-
-                    RowLayout {
-                        spacing: 10
-
-                        Button {
-                            text: "🧹 Clear"
-                            Layout.preferredHeight: 32
-                            Layout.preferredWidth: 90
-                            background: Rectangle {
-                                radius: 6
-                                color: parent.pressed ? "#FFB74D" : "#FFE0B2"
-                                border.color: "#E65100"
-                                border.width: 1
-                            }
-                            contentItem: Label {
-                                text: parent.text
-                                anchors.centerIn: parent
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                                color: "#E65100"
-                                font.bold: true
-                                font.pointSize: 9
-                            }
-                            onClicked: logArea.text = "=== LoRa Configuration Tool Started ===\n"
-                        }
-
-                        Button {
-                            text: "📋 Copy"
-                            Layout.preferredHeight: 32
-                            Layout.preferredWidth: 90
-                            background: Rectangle {
-                                radius: 6
-                                color: parent.pressed ? "#81C784" : "#C8E6C9"
-                                border.color: "#2E7D32"
-                                border.width: 1
-                            }
-                            contentItem: Label {
-                                text: parent.text
-                                anchors.centerIn: parent
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                                color: "#2E7D32"
-                                font.bold: true
-                                font.pointSize: 9
-                            }
-                            onClicked: {
-                                logArea.selectAll()
-                                logArea.copy()
-                                logArea.deselect()
-                            }
-                        }
-
-                        Item { Layout.fillWidth: true }
-                    }
-                }
-            }
-
-            // ===== LoRa Configuration =====
-            GroupBox {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                background: Rectangle {
-                    radius: 12
-                    color: "#FFFFFF"
-                    border.color: "#F57C00"
-                    border.width: 2
-
-                    // Shadow effect
-                    Rectangle {
-                        anchors.fill: parent
-                        anchors.topMargin: 4
-                        anchors.leftMargin: 4
-                        radius: 12
-                        color: "#000000"
-                        opacity: 0.1
-                        z: -1
-                    }
-                }
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 16
-                    spacing: 15
-
-                    Label {
-                        text: "⚙️ LoRa Configuration"
-                        font.bold: true
-                        font.pointSize: 14
-                        color: "#F57C00"
-                    }
-
-                    GridLayout {
-                        Layout.fillWidth: true
-                        columns: 2
-                        columnSpacing: 200
-                        rowSpacing: 15
-
-                        // Cột trái
-                        ColumnLayout {
-                            spacing: 12
-                            Layout.leftMargin: 37
-                            Repeater {
-                                model: [
-                                    {label: "Device ID", id: "devID", values: ["1","2","3","4","5","10","15","20"]},
-                                    {label: "ADDH", id: "addh", values: ["0x00","0x01","0x02","0x03","0xFF"]},
-                                    {label: "ADDL", id: "addl", values: ["0x00","0x01","0x02","0x03","0xFF"]},
-                                    {label: "SPED", id: "sped", values: ["0x1A","0x1B","0x1C","0x2A","0x2B"]},
-                                    {label: "CHAN", id: "chan", values: ["0","1","2","3","4","5","6","10","15","20","30"]}
-
-                                ]
-
-                                ColumnLayout {
-                                    spacing: 4
-                                    Label {
-                                        text: modelData.label
-                                        color: "#333"
-                                        font.pointSize: 9
-                                        font.bold: true
-                                    }
-                                    ComboBox {
-                                        property string controlId: modelData.id
-                                        editable: true
-                                        Layout.preferredWidth: 140
-                                        Layout.preferredHeight: 30
-                                        model: modelData.values
-                                        currentIndex: modelData.id === "baud232" ? 3 : 0
-                                        Component.onCompleted: {
-                                              root[modelData.id] = this
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Cột phải
-                        ColumnLayout {
-                            spacing: 12
-
-                            Repeater {
-                                model: [
-                                    {label: "OPTION", id: "option", values: ["0x44","0x45","0x46","0x00","0xFF"]},
-                                      {label: "232 Baud", id: "baud232", values: ["1200","2400","4800","9600","19200","38400","57600","115200"]},
-                                    {label: "485 Baud", id: "baud485", values: ["1200","2400","4800","9600","19200","38400","57600","115200"]},
-                                    {label: "232 Frame", id: "frame232", values: ["8N1","8E1","8O1","7N1","7E1","7O1"]},
-                                    {label: "485 Frame", id: "frame485", values: ["8N1","8E1","8O1","7N1","7E1","7O1"]}
-                                ]
-
-                                ColumnLayout {
-                                    spacing: 4
-                                    Label {
-                                        text: modelData.label
-                                        color: "#333"
-                                        font.pointSize: 9
-                                        font.bold: true
-                                    }
-                                    ComboBox {
-                                        property string controlId: modelData.id
-                                        editable: true
-                                        Layout.preferredWidth: 140
-                                        Layout.preferredHeight: 30
-                                        model: modelData.values
-                                        currentIndex: modelData.id.includes("baud") ? 3 : 0
-                                        Component.onCompleted: {
-                                             root[modelData.id] = this
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    // Send Config Button
-                    Button {
-                        id: sendBtn
-                        text: "⚡ Send Configuration"
-                        enabled: isConnected
-                        Layout.preferredWidth: 200
-                        Layout.preferredHeight: 40
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.topMargin: 15
-
-                        background: Rectangle {
-                            radius: 10
-                            color: isConnected ? "#4CAF50" : "#C8E6C9"
-                            border.color: isConnected ? "#388E3C" : "#A5D6A7"
-                            border.width: 2
-                        }
-
-                        contentItem: Label {
-                            text: sendBtn.text
-                            anchors.centerIn: parent
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                            color: isConnected ? "white" : "#666"
-                            font.bold: true
-                            font.pointSize: 11
-                        }
-
-                        onClicked: device.sendConfig(
-                            root.devID ? (root.devID.editText || root.devID.currentText) : "",
-                            root.addh ? (root.addh.editText || root.addh.currentText) : "",
-                            root.addl ? (root.addl.editText || root.addl.currentText) : "",
-                            root.sped ? (root.sped.editText || root.sped.currentText) : "",
-                            root.chan ? (root.chan.editText || root.chan.currentText) : "",
-                            root.option ? (root.option.editText || root.option.currentText) : "",
-                            root.baud232 ? (root.baud232.editText || root.baud232.currentText) : "",
-                            root.baud485 ? (root.baud485.editText || root.baud485.currentText) : "",
-                            root.frame232 ? (root.frame232.editText || root.frame232.currentText) : "",
-                            root.frame485 ? (root.frame485.editText || root.frame485.currentText) : ""
-                        )
-
-                    }
-                }
+                onClicked: alertBox.hideAlert()
             }
         }
     }
 
+    // Custom TextField Component with clearer border
+    component CustomTextField: TextField {
+        height: 50 * scaleFactor
+        Layout.fillWidth: true
+        color: "#263238"
+        font.pixelSize: 18 * scaleFactor
+        font.family: "Roboto"
+        leftPadding: 25 * scaleFactor
+        rightPadding: 25 * scaleFactor
 
+        background: Rectangle {
+            radius: 12 * scaleFactor
+            color: "#ffffff"
+            border.color: parent.activeFocus ? "#1976d2" : "#90a4ae"
+            border.width: parent.activeFocus ? 2 : 1.5
 
-    // ===== Backend Connections =====
-    Connections {
-        target: device
-        function onDataReceived(data) {
-            var time = new Date().toLocaleTimeString()
-            logArea.append("[" + time + "] " + data)
-            logArea.cursorPosition = logArea.length
-        }
-        function onConnectionStatusChanged(connected) {
-            isConnected = connected
-            var time = new Date().toLocaleTimeString()
-            logArea.append("[" + time + "] " + (connected ? "🟢 CONNECTED" : "🔴 DISCONNECTED"))
-            logArea.cursorPosition = logArea.length
-        }
-        function onStatusReceived(success){
-            if(success){
-                logArea.append("✅ Device Config OK");
-            }else{
-                logArea.append("❌ Failed to Config");
+            Rectangle {
+                anchors.fill: parent
+                anchors.topMargin: 3 * scaleFactor
+                radius: 12 * scaleFactor
+                color: "#00000008"
+                z: -1
             }
-            logArea.cursorPosition = logArea.length
+
+            Behavior on border.color {
+                ColorAnimation {
+                    duration: 200
+                }
+            }
+        }
+    }
+    // Custom ComboBox
+    component CustomComboBox: ComboBox {
+        height: 50 * scaleFactor
+        Layout.fillWidth: true
+        font.pixelSize: 18 * scaleFactor
+        font.family: "Roboto"
+        editable: true // ✅ cho phép nhập tay
+
+        background: Rectangle {
+            radius: 12 * scaleFactor
+            color: "#ffffff"
+            border.color: parent.activeFocus ? "#1976d2" : "#90a4ae"
+            border.width: parent.activeFocus ? 2 : 1.5
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.topMargin: 3 * scaleFactor
+                radius: 12 * scaleFactor
+                color: "#00000008"
+                z: -1
+            }
+
+            Behavior on border.color {
+                ColorAnimation {
+                    duration: 200
+                }
+            }
+        }
+
+        // // ✅ Thêm mũi tên xuống
+        // indicator: Text {
+        //     text: "▼"   // Unicode arrow, có thể đổi thành "▾" hoặc icon
+        //     color: "#546e7a"
+        //     font.pixelSize: 16 * scaleFactor
+        //     anchors.right: parent.right
+        //     anchors.rightMargin: 12 * scaleFactor
+        //     anchors.verticalCenter: parent.verticalCenter
+        // }
+    }
+
+    ////
+    // Custom Button Component
+    component CustomButton: Button {
+        height: 55 * scaleFactor
+        width: 160 * scaleFactor
+        font.pixelSize: 18 * scaleFactor
+        font.bold: true
+        font.family: "Roboto"
+
+        background: Rectangle {
+            radius: 12 * scaleFactor
+            gradient: Gradient {
+                GradientStop {
+                    position: 0.0
+                    color: parent.parent.pressed ? "#1565c0" : (parent.parent.hovered ? "#42a5f5" : "#1976d2")
+                }
+                GradientStop {
+                    position: 1.0
+                    color: parent.parent.pressed ? "#0d47a1" : (parent.parent.hovered ? "#2196f3" : "#1565c0")
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.topMargin: 4 * scaleFactor
+                radius: 12 * scaleFactor
+                color: "#00000020"
+                z: -1
+            }
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 200
+                }
+            }
+        }
+
+        contentItem: Text {
+            text: parent.text
+            font: parent.font
+            color: "#ffffff"
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
+
+        Behavior on scale {
+            NumberAnimation {
+                duration: 150
+            }
+        }
+        onPressed: scale = 0.95
+        onReleased: scale = 1.0
+    }
+    // JavaScript Functions
+    function loadWifiConfig() {
+        var path = driveBox.currentText + "wifi.txt"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            wifiSSID.text    = config["ssid"] || ""
+            wifiPW.text      = config["pw"] || ""
+            wifiIP.text      = config["ip"] || ""
+            wifiGateway.text = config["gateway"] || ""
+            wifiSubnet.text  = config["subnet"] || ""
+            wifiDNS.text     = config["dns"] || ""
+            console.log("Load WiFi OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load WiFi FAIL:", path, config)
         }
     }
 
-    Component.onCompleted: portCombo.model = device.getAvailablePorts(selectedProtocol)
+
+    function saveWifiConfig() {
+        var cfg = {
+            "ssid": wifiSSID.text,
+            "pw": wifiPW.text,
+            "ip": wifiIP.text,
+            "gateway": wifiGateway.text,
+            "subnet": wifiSubnet.text,
+            "dns": wifiDNS.text
+        }
+        var path = driveBox.currentText + "wifi.txt"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save WiFi:", ok, "->", path)
+    }
+
+
+    function loadMqttConfig() {
+        var path = driveBox.currentText + "mqtt.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            mqttServer.text     = config["server"] || ""
+            mqttPort.text       = config["port"]   || ""
+            mqttUser.text       = config["user"]   || ""
+            mqttPW.text         = config["pw"]     || ""
+            mqttSubTopic.text   = config["subTopic"] || ""
+            mqttPubTopic.text   = config["pubTopic"] || ""
+            mqttQoS.text        = config["qoS"] || ""
+            mqttKeepAlive.text  = config["keepAlive"] || ""
+            console.log("Load MQTT OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load MQTT FAIL:", path, config)
+        }
+    }
+
+    function saveMqttConfig() {
+        var cfg = {
+            "server": mqttServer.text,
+            "port": parseInt(mqttPort.text),
+            "user": mqttUser.text,
+            "pw": mqttPW.text,
+            "subTopic": mqttSubTopic.text,
+            "pubTopic": mqttPubTopic.text,
+            "qoS": parseInt(mqttQoS.text),
+            "keepAlive": parseInt(mqttKeepAlive.text)
+        }
+        var path = driveBox.currentText + "mqtt.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save MQTT:", ok, "->", path)
+    }
+
+
+    function loadEthernetConfig() {
+        var path = driveBox.currentText + "ethernet.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            ethMAC.text     = config["mac"] || ""
+            ethIP.text      = config["ip"] || ""
+            ethGateway.text = config["gateway"] || ""
+            ethSubnet.text  = config["subnet"] || ""
+            ethDNS.text     = config["dns"] || ""
+            console.log("Load Ethernet OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load Ethernet FAIL:", path, config)
+        }
+    }
+    function saveEthernetConfig() {
+        var cfg = {
+            "mac": ethMAC.text,
+            "ip": ethIP.text,
+            "gateway": ethGateway.text,
+            "subnet": ethSubnet.text,
+            "dns": ethDNS.text
+        }
+        var path = driveBox.currentText + "ethernet.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save Ethernet:", ok, "->", path)
+    }
+
+    function saveRS485Config() {
+        var serialCfg = rs485DataBits.currentText + rs485Parity.currentText + rs485StopBits.currentText
+        var cfg = {
+            "baudRate": parseInt(rs485Baudrate.currentText),
+            "serialConfig": serialCfg
+        }
+
+        var path = driveBox.currentText
+        if (!path.endsWith("/"))
+            path += "/"
+        path += "rs485Config.json"
+
+        // ✅ Nếu configManager cần string thì JSON.stringify(cfg)
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save RS485 Config:", ok, "->", path, JSON.stringify(cfg))
+    }
+
+
+    function loadRS485Config() {
+        var path = driveBox.currentText
+        if (!path.endsWith("/")) path += "/"
+        path += "rs485Config.json"
+
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            rs485Baudrate.editText = (config["baudRate"] || "9600").toString()
+
+            var serialCfg = (config["serialConfig"] || "8N1").toString().trim()
+            var dataBit = serialCfg.charAt(0)
+            var parity  = serialCfg.charAt(1)
+            var stopBit = serialCfg.charAt(2)
+
+            var idx = rs485DataBits.model.indexOf(dataBit)
+            rs485DataBits.currentIndex = (idx >= 0 ? idx : 0)
+
+            idx = rs485Parity.model.indexOf(parity)
+            rs485Parity.currentIndex = (idx >= 0 ? idx : 0)
+
+            idx = rs485StopBits.model.indexOf(stopBit)
+            rs485StopBits.currentIndex = (idx >= 0 ? idx : 0)
+
+            console.log("Load RS485 OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load RS485 FAIL:", path, config)
+        }
+    }
+
+    function loadRS485Addr() {
+        var path = driveBox.currentText + "rs485Addr.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            rs485ID.text       = config["id"] || ""
+            rs485Address.text  = config["address"] || ""
+            rs485Quantity.text = config["quantity"] || ""
+            console.log("Load RS485 Addr OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load RS485 Addr FAIL:", path, config)
+        }
+    }
+
+    function saveRS485Addr() {
+        var cfg = {
+            "id": parseInt(rs485ID.text),
+            "address": parseInt(rs485Address.text),
+            "quantity": parseInt(rs485Quantity.text)
+        }
+        var path = driveBox.currentText + "rs485Addr.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save RS485 Addr:", ok, "->", path)
+    }
+
+    function saveRS232Config() {
+        var serialCfg = rs232DataBits.currentText + rs232Parity.currentText + rs232StopBits.currentText
+        var cfg = {
+            "baudRate": parseInt(rs232Baudrate.currentText),
+            "serialConfig": serialCfg
+        }
+
+        var path = driveBox.currentText
+        if (!path.endsWith("/"))
+            path += "/"
+        path += "rs232Config.json"
+
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save RS232 Config:", ok, "->", path, JSON.stringify(cfg))
+    }
+
+    function loadRS232Config() {
+        var path = driveBox.currentText
+        if (!path.endsWith("/")) path += "/"
+        path += "rs232Config.json"
+
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            rs232Baudrate.editText = (config["baudRate"] || "9600").toString()
+
+            var serialCfg = (config["serialConfig"] || "8N1").toString().trim()
+            var dataBit = serialCfg.charAt(0)
+            var parity  = serialCfg.charAt(1)
+            var stopBit = serialCfg.charAt(2)
+
+            var idx = rs232DataBits.model.indexOf(dataBit)
+            rs232DataBits.currentIndex = (idx >= 0 ? idx : 0)
+
+            idx = rs232Parity.model.indexOf(parity)
+            rs232Parity.currentIndex = (idx >= 0 ? idx : 0)
+
+            idx = rs232StopBits.model.indexOf(stopBit)
+            rs232StopBits.currentIndex = (idx >= 0 ? idx : 0)
+
+            console.log("Load RS232 OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load RS232 FAIL:", path, config)
+        }
+    }
+
+    function loadRS232Addr() {
+        var path = driveBox.currentText + "rs232Addr.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            rs232ID.text       = config["id"] || ""
+            rs232Address.text  = config["address"] ? config["address"].join(",") : ""
+            rs232Quantity.text = config["quantity"] ? config["quantity"].join(",") : ""
+            console.log("Load RS232 Addr OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load RS232 Addr FAIL:", path, config)
+        }
+    }
+
+    function saveRS232Addr() {
+        var cfg = {
+            "id": parseInt(rs232ID.text),
+            "address": rs232Address.text.split(",").map(Number),
+            "quantity": rs232Quantity.text.split(",").map(Number)
+        }
+        var path = driveBox.currentText + "rs232Addr.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save RS232 Addr:", ok, "->", path)
+    }
+
+    function loadTcpAddrConfig() {
+        var path = driveBox.currentText + "tcpAddr.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            tcpIP.text       = config["ip"] || ""
+            tcpPort.text     = config["port"] || ""
+            tcpAddress.text  = config["address"] ? config["address"].join(",") : ""
+            tcpQuantity.text = config["quantity"] ? config["quantity"].join(",") : ""
+            console.log("Load TCP Addr OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load TCP Addr FAIL:", path, config)
+        }
+    }
+
+    function saveTcpAddrConfig() {
+        var cfg = {
+            "ip": tcpIP.text,
+            "port": parseInt(tcpPort.text),
+            "address": tcpAddress.text.split(",").map(Number),
+            "quantity": tcpQuantity.text.split(",").map(Number)
+        }
+        var path = driveBox.currentText + "tcpAddr.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save TCP Addr:", ok, "->", path)
+    }
+    function loadDigitalInputConfig() {
+        var path = driveBox.currentText + "digitalInputConfig.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object" && Object.keys(config).length > 0) {
+            digitalMode.text = config["modeDigitalInput"] || ""
+            console.log("Load Digital Input OK:", path, JSON.stringify(config))
+        } else {
+            digitalMode.text = ""
+            console.log("Load Digital Input FAIL:", path, config)
+        }
+    }
+
+    function saveDigitalInputConfig() {
+        var cfg = {
+            "modeDigitalInput": parseInt(digitalMode.text)
+        }
+        var path = driveBox.currentText + "digitalInputConfig.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save Digital Input:", ok, "->", path)
+    }
+
+    function loadCanConfig() {
+        var path = driveBox.currentText + "can.json"
+        var config = configManager.loadConfig(path)
+
+        if (config && typeof config === "object") {
+            canBaud.text = config["baudRate"] || ""
+            console.log("Load CAN OK:", path, JSON.stringify(config))
+        } else {
+            console.log("Load CAN FAIL:", path, config)
+        }
+    }
+    function saveCanConfig() {
+        var cfg = {
+            "baudRate": parseInt(canBaud.text)
+        }
+        var path = driveBox.currentText + "can.json"
+        var ok = configManager.saveConfig(path, cfg)
+        if (ok) {
+            alertBox.showAlert("Config OK", "#4CAF50", "✓")
+        } else {
+            alertBox.showAlert("Config Fail", "#F44336", "✕")
+        }
+        console.log("Save CAN:", ok, "->", path)
+    }
+
 }

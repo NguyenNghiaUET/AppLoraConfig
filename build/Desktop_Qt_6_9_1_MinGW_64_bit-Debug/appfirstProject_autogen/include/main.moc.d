@@ -1,19 +1,11 @@
 D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstProject_autogen/include/main.moc: D:/QT_Project/firstProject/main.cpp \
   D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstProject_autogen/moc_predefs.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/QDebug \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QFlags \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QIODevice \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/QDir \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/QFile \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/QFileInfoList \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/QJsonDocument \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/QJsonObject \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QList \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QMetaType \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QObject \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QSharedDataPointer \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QString \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QTime \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QUrl \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QUrlQuery \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/QVariant \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/q17memory.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/q20functional.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/q20iterator.h \
@@ -21,7 +13,6 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/6.9.1/mingw_64/include/QtCore/q20type_traits.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/q20utility.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/q23utility.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/q26numeric.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qalgorithms.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qanystringview.h \
@@ -55,16 +46,20 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qcoreapplication.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qcoreevent.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/qcryptographichash.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qdatastream.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qdatetime.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qdeadlinetimer.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qdebug.h \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/qdir.h \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/qdirlisting.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qelapsedtimer.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qendian.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qeventloop.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qexceptionhandling.h \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/qfile.h \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/qfiledevice.h \
+  D:/QT_App/6.9.1/mingw_64/include/QtCore/qfileinfo.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qflags.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qfloat16.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qforeach.h \
@@ -107,8 +102,6 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qpoint.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qpointer.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qprocessordetection.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/qproperty.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/qpropertyprivate.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qrefcount.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qregularexpression.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qscopedpointer.h \
@@ -160,7 +153,6 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qtyperevision.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qtypes.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qurl.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtCore/qurlquery.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qutf8stringview.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/quuid.h \
   D:/QT_App/6.9.1/mingw_64/include/QtCore/qvariant.h \
@@ -178,25 +170,6 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/6.9.1/mingw_64/include/QtGui/qtguiglobal.h \
   D:/QT_App/6.9.1/mingw_64/include/QtGui/qwindowdefs.h \
   D:/QT_App/6.9.1/mingw_64/include/QtGui/qwindowdefs_win.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/QNetworkAccessManager \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/QNetworkReply \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/QNetworkRequest \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/QSslConfiguration \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/QTcpSocket \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qabstractsocket.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qhostaddress.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qhttpheaders.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qnetworkreply.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qnetworkrequest.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qssl.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qsslcertificate.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qsslconfiguration.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qsslerror.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qsslsocket.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qtcpsocket.h \
   D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
   D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
   D:/QT_App/6.9.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
@@ -223,12 +196,6 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/6.9.1/mingw_64/include/QtQml/qtqmlexports.h \
   D:/QT_App/6.9.1/mingw_64/include/QtQml/qtqmlglobal.h \
   D:/QT_App/6.9.1/mingw_64/include/QtQmlIntegration/qqmlintegration.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtSerialPort/QSerialPort \
-  D:/QT_App/6.9.1/mingw_64/include/QtSerialPort/QSerialPortInfo \
-  D:/QT_App/6.9.1/mingw_64/include/QtSerialPort/qserialport.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtSerialPort/qserialportglobal.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtSerialPort/qserialportinfo.h \
-  D:/QT_App/6.9.1/mingw_64/include/QtSerialPort/qtserialportexports.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/algorithm \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/array \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/atomic \
@@ -242,11 +209,14 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocator.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_base.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/char_traits.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/charconv.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/chrono.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/codecvt.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/concept_check.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cpp_type_traits.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/cxxabi_forced.h \
@@ -256,6 +226,10 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_defines.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/exception_ptr.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_dir.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_fwd.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_ops.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_path.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functexcept.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/functional_hash.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hash_bytes.h \
@@ -263,9 +237,15 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable_policy.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/invoke.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/list.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.tcc \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_conv.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.tcc \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memory_resource.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memoryfwd.h \
@@ -273,11 +253,13 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/nested_exception.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/new_allocator.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/node_handle.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream_insert.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/parse_numbers.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/postypes.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/predefined_ops.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ptr_traits.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/quoted_string.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/range_access.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/refwrap.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/requires_hosted.h \
@@ -285,6 +267,7 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_atomic.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_base.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/specfun.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/sstream.tcc \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_abs.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_function.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_algo.h \
@@ -329,6 +312,7 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/climits \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/clocale \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cmath \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/codecvt \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/compare \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstddef \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstdint \
@@ -337,6 +321,7 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ctime \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwchar \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwctype \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/assertions.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/debug.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/exception \
@@ -347,23 +332,30 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/numeric_traits.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/string_conversions.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/filesystem \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/functional \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iomanip \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ios \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iosfwd \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/limits \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/list \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/locale \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/map \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/memory \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/new \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/optional \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ostream \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/execution_defs.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_algorithm_defs.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_numeric_defs.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ratio \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/set \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/sstream \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdexcept \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdlib.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/streambuf \
@@ -395,10 +387,14 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
+  D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/limits.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stdarg.h \
   D:/QT_App/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/stdbool.h \
@@ -439,4 +435,5 @@ D:/QT_Project/firstProject/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/appfirstPro
   D:/QT_App/Tools/mingw1310_64/x86_64-w64-mingw32/include/sys/types.h \
   D:/QT_App/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
   D:/QT_App/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
-  D:/QT_App/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
+  D:/QT_App/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
+  D:/QT_App/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h
